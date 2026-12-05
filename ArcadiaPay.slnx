@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Mobile/">
+    <Project Path="Mobile.App/Mobile.App.csproj">
+      <Deploy Solution="Debug|*" />
+    </Project>
+    <Project Path="Mobile.Client/Mobile.Client.csproj" />
+    <Project Path="Mobile.Tests/Mobile.Tests.csproj" />
+  </Folder>
+</Solution>

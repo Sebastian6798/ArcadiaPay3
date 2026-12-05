@@ -1,0 +1,13 @@
+C:\Users\DELL\Desktop\ArcadiaPay\ArcadiaPay\Mobile.Client\bin\Debug\net10.0\Mobile.Client.deps.json
+C:\Users\DELL\Desktop\ArcadiaPay\ArcadiaPay\Mobile.Client\bin\Debug\net10.0\Mobile.Client.dll
+C:\Users\DELL\Desktop\ArcadiaPay\ArcadiaPay\Mobile.Client\bin\Debug\net10.0\Mobile.Client.pdb
+C:\Users\DELL\Desktop\ArcadiaPay\ArcadiaPay\Mobile.Client\obj\Debug\net10.0\Mobile.Client.csproj.AssemblyReference.cache
+C:\Users\DELL\Desktop\ArcadiaPay\ArcadiaPay\Mobile.Client\obj\Debug\net10.0\Mobile.Client.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\DELL\Desktop\ArcadiaPay\ArcadiaPay\Mobile.Client\obj\Debug\net10.0\Mobile.Client.AssemblyInfoInputs.cache
+C:\Users\DELL\Desktop\ArcadiaPay\ArcadiaPay\Mobile.Client\obj\Debug\net10.0\Mobile.Client.AssemblyInfo.cs
+C:\Users\DELL\Desktop\ArcadiaPay\ArcadiaPay\Mobile.Client\obj\Debug\net10.0\Mobile.Client.csproj.CoreCompileInputs.cache
+C:\Users\DELL\Desktop\ArcadiaPay\ArcadiaPay\Mobile.Client\obj\Debug\net10.0\Mobile.Client.dll
+C:\Users\DELL\Desktop\ArcadiaPay\ArcadiaPay\Mobile.Client\obj\Debug\net10.0\refint\Mobile.Client.dll
+C:\Users\DELL\Desktop\ArcadiaPay\ArcadiaPay\Mobile.Client\obj\Debug\net10.0\Mobile.Client.pdb
+C:\Users\DELL\Desktop\ArcadiaPay\ArcadiaPay\Mobile.Client\obj\Debug\net10.0\ref\Mobile.Client.dll
+C:\Users\DELL\Desktop\ArcadiaPay\ArcadiaPay\Mobile.Client\obj\Debug\net10.0\Mobile.C.B9850C8E.Up2Date

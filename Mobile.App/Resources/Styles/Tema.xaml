@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!--
+        TEMA DE ARCADIAPAY (archivo nuevo): la paleta y los estilos compartidos por el menú lateral (Flyout),
+        la barra superior y las 5 secciones principales, para que todo se vea uniforme.
+        Se carga en App.xaml. Si se quiere cambiar un color de toda la app, se cambia aquí.
+    -->
+
+    <!-- Paleta -->
+    <Color x:Key="Naranja">#F97316</Color>
+    <Color x:Key="Ambar">#FBBF24</Color>
+    <Color x:Key="Crema">#FFF1A8</Color>
+    <Color x:Key="Turquesa">#168B94</Color>
+    <Color x:Key="TextoOscuro">#2B4238</Color>
+    <Color x:Key="TextoSuave">#868B94</Color>
+    <Color x:Key="Vino">#7A1F2B</Color>
+    <Color x:Key="SeleccionMenu">#FFF3DC</Color>
+
+    <!-- Fondo degradado de las pantallas (el mismo del inicio de sesión) -->
+    <LinearGradientBrush x:Key="FondoPagina" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFF1A8" Offset="0.0" />
+        <GradientStop Color="#FFE2B5" Offset="0.6" />
+        <GradientStop Color="#FFD9B0" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Degradado naranja de botones y del encabezado del menú -->
+    <LinearGradientBrush x:Key="DegradadoNaranja" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FBBF24" Offset="0.0" />
+        <GradientStop Color="#F97316" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Tarjeta blanca de cada sección -->
+    <Style x:Key="Tarjeta" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="White" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 28" />
+        <Setter Property="Padding" Value="22" />
+        <Setter Property="Shadow">
+            <Shadow Brush="Black" Offset="0,3" Radius="10" Opacity="0.11" />
+        </Setter>
+    </Style>
+
+    <!-- Mosaico pequeño (accesos rápidos de Inicio) -->
+    <Style x:Key="Mosaico" TargetType="Border" BasedOn="{StaticResource Tarjeta}">
+        <Setter Property="StrokeShape" Value="RoundRectangle 22" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <!-- Textos -->
+    <Style x:Key="TituloSeccion" TargetType="Label">
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource Turquesa}" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="TextoSeccion" TargetType="Label">
+        <Setter Property="FontSize" Value="15.3" />
+        <Setter Property="TextColor" Value="{StaticResource TextoSuave}" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="SubtituloSeccion" TargetType="Label">
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource TextoOscuro}" />
+    </Style>
+
+    <Style x:Key="ItemLista" TargetType="Label">
+        <Setter Property="FontSize" Value="15.3" />
+        <Setter Property="TextColor" Value="{StaticResource TextoOscuro}" />
+    </Style>
+
+    <!-- Icono grande dentro de un círculo (cabecera de cada sección) -->
+    <Style x:Key="IconoGrande" TargetType="Label">
+        <Setter Property="FontFamily" Value="MaterialOutlined" />
+        <Setter Property="FontSize" Value="64" />
+        <Setter Property="TextColor" Value="{StaticResource Naranja}" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+</ResourceDictionary>

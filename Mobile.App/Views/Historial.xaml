@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:m="clr-namespace:UraniumUI.Icons.MaterialSymbols;assembly=UraniumUI.Icons.MaterialSymbols"
+             x:Class="Mobile.App.Views.Historial"
+             Title="Historial"
+             SafeAreaEdges="None"
+             Background="{StaticResource FondoPagina}"
+             Shell.NavBarIsVisible="True">
+
+    <!-- Barra de estado del mismo color crema que la barra superior del Shell (ver AppShell.xaml) -->
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="#FFF1A8"
+                                   StatusBarStyle="DarkContent"
+                                   ApplyOn="OnPageNavigatedTo" />
+    </ContentPage.Behaviors>
+
+    <!-- Sección "Historial": la barra superior y el menú lateral los dibuja el Shell (ver AppShell.xaml) -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20,20,20,24" Spacing="16">
+
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{x:Static m:MaterialOutlined.History}" Style="{StaticResource IconoGrande}" />
+                    <Label Text="Historial" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="Aquí podrás consultar tus compras anteriores." Style="{StaticResource TextoSeccion}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Tarjeta}" Padding="22,18">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Lo que encontrarás aquí" Style="{StaticResource SubtituloSeccion}" />
+                    <Label Text="•  Compras realizadas" Style="{StaticResource ItemLista}" />
+                    <Label Text="•  Estado de cada pedido" Style="{StaticResource ItemLista}" />
+                    <Label Text="•  Comprobantes de pago" Style="{StaticResource ItemLista}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,212 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Mobile.App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:Views="clr-namespace:Mobile.App.Views"
+    xmlns:nav="clr-namespace:Mobile.Client.Navigation;assembly=Mobile.Client"
+    xmlns:m="clr-namespace:UraniumUI.Icons.MaterialSymbols;assembly=UraniumUI.Icons.MaterialSymbols"
+    FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="{StaticResource Crema}"
+    Shell.ForegroundColor="{StaticResource Naranja}"
+    Shell.TitleColor="{StaticResource TextoOscuro}"
+    Shell.UnselectedColor="#6B7280"
+    Shell.DisabledColor="#C7CBD1"
+    Shell.FlyoutBackgroundColor="White"
+    Shell.FlyoutBackdrop="#01000000"
+    Shell.FlyoutWidth="300"
+    Shell.FlyoutHeaderBehavior="Fixed">
+
+    <!--
+        NAVEGACIÓN DECLARATIVA con Shell: login + menú lateral (Flyout). La barra inferior NO se usa: el menú lateral es la única navegación principal.
+
+        • Las pantallas de acceso (primeras 6) son ShellContent sueltos con FlyoutItemIsVisible="False": no aparecen en el
+          menú lateral y, como FlyoutBehavior del Shell es "Disabled", ahí el menú no se puede abrir ni deslizar.
+        • Cada opción del menú principal es un FlyoutItem (Title + Icon) con un ShellContent adentro (Route + ContentTemplate), igual
+          que en la guía del profesor. Ese FlyoutItem es la opción del menú lateral y su ShellContent es la pantalla. Todos los
+          destinos de RutasApp.cs ("//Inicio", "//Catalogo"...) siguen funcionando.
+        • Shell.FlyoutBehavior="Flyout" en cada FlyoutItem activa el menú SOLO en la zona principal de la app (Shell.TabBarIsVisible="False" oculta la barra inferior).
+        • Los nombres de ruta no están escritos a mano: vienen de la clase RutasApp ({x:Static nav:RutasApp.Inicio}), la misma
+          que usa el código, así siempre coinciden.
+        • Para ir a una pantalla desde el código se usa Shell.Current.GoToAsync(RutasApp.DestinoInicio) (ver NavegacionService y NavegacionViewModel).
+        • Colores del Shell (arriba): Shell.BackgroundColor es la barra superior nativa, FlyoutBackgroundColor/FlyoutBackdrop/
+          FlyoutWidth el panel lateral. Todos salen de la paleta de Resources/Styles/Tema.xaml.
+    -->
+
+    <!-- ── Pantallas de acceso (sin menú lateral) ── -->
+    <ShellContent Route="{x:Static nav:RutasApp.IniciarSesion}"
+                  FlyoutItemIsVisible="False"
+                  ContentTemplate="{DataTemplate Views:IniciarSesion}" />
+
+    <ShellContent Route="{x:Static nav:RutasApp.Registro}"
+                  FlyoutItemIsVisible="False"
+                  ContentTemplate="{DataTemplate Views:Registro}" />
+
+    <!-- Verificación de correo y recuperación de contraseña -->
+    <ShellContent Route="{x:Static nav:RutasApp.VerificarCorreo}"
+                  FlyoutItemIsVisible="False"
+                  ContentTemplate="{DataTemplate Views:VerificarCorreo}" />
+
+    <ShellContent Route="{x:Static nav:RutasApp.CodigoRecuperacion}"
+                  FlyoutItemIsVisible="False"
+                  ContentTemplate="{DataTemplate Views:CodigoRecuperacion}" />
+
+    <ShellContent Route="{x:Static nav:RutasApp.OlvidoClave}"
+                  FlyoutItemIsVisible="False"
+                  ContentTemplate="{DataTemplate Views:OlvidoClave}" />
+
+    <ShellContent Route="{x:Static nav:RutasApp.NuevaClave}"
+                  FlyoutItemIsVisible="False"
+                  ContentTemplate="{DataTemplate Views:NuevaClave}" />
+
+    <!-- ── Menú principal: menú lateral (Flyout), un FlyoutItem por opción, igual que en la guía del profesor ── -->
+    <FlyoutItem Title="Inicio"
+                Icon="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Home}, Color=#168B94}"
+                Shell.FlyoutBehavior="Flyout"
+                Shell.TabBarIsVisible="False">
+        <ShellContent Route="{x:Static nav:RutasApp.Inicio}"
+                      ContentTemplate="{DataTemplate Views:Inicio}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Catálogo"
+                Icon="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Storefront}, Color=#168B94}"
+                Shell.FlyoutBehavior="Flyout"
+                Shell.TabBarIsVisible="False">
+        <ShellContent Route="{x:Static nav:RutasApp.Catalogo}"
+                      ContentTemplate="{DataTemplate Views:Catalogo}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Carrito"
+                Icon="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Shopping_cart}, Color=#168B94}"
+                Shell.FlyoutBehavior="Flyout"
+                Shell.TabBarIsVisible="False">
+        <ShellContent Route="{x:Static nav:RutasApp.Carrito}"
+                      ContentTemplate="{DataTemplate Views:Carrito}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Historial"
+                Icon="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.History}, Color=#168B94}"
+                Shell.FlyoutBehavior="Flyout"
+                Shell.TabBarIsVisible="False">
+        <ShellContent Route="{x:Static nav:RutasApp.Historial}"
+                      ContentTemplate="{DataTemplate Views:Historial}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Cuenta"
+                Icon="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Person}, Color=#168B94}"
+                Shell.FlyoutBehavior="Flyout"
+                Shell.TabBarIsVisible="False">
+        <ShellContent Route="{x:Static nav:RutasApp.Cuenta}"
+                      ContentTemplate="{DataTemplate Views:Cuenta}" />
+    </FlyoutItem>
+
+    <!-- Acción suelta del menú lateral (no es una pantalla). El comando se conecta en AppShell.xaml.cs. -->
+    <MenuItem x:Name="OpcionCerrarSesion"
+              Text="Cerrar sesión"
+              IconImageSource="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Logout}, Color=#7A1F2B}" />
+
+    <!-- ── Encabezado del menú: nombre de la tienda sobre el degradado naranja ── -->
+    <Shell.FlyoutHeader>
+        <Grid Background="{StaticResource DegradadoNaranja}"
+              HeightRequest="150">
+            <VerticalStackLayout Padding="22,0,22,20"
+                                 Spacing="4"
+                                 VerticalOptions="End">
+                <Label Text="Adornos Arcadia"
+                       FontSize="21"
+                       FontAttributes="Bold"
+                       TextColor="#2B1B0E" />
+                <Label Text="ArcadiaPay"
+                       FontSize="14"
+                       TextColor="#5A3A1A" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- ── Pie del menú: versión de la app (el texto se completa en AppShell.xaml.cs) ── -->
+    <Shell.FlyoutFooter>
+        <Label x:Name="EtiquetaVersion"
+               Padding="14"
+               FontSize="13"
+               TextColor="#9AA3AE"
+               HorizontalTextAlignment="Center" />
+    </Shell.FlyoutFooter>
+
+    <!-- ── Apariencia de cada opción del menú: fila redondeada; la seleccionada se tiñe de crema con barra y texto naranja ── -->
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Border Margin="12,3"
+                    HeightRequest="52"
+                    Padding="0"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    BackgroundColor="Transparent">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{StaticResource SeleccionMenu}" />
+                                    <Setter TargetName="Acento" Property="BoxView.Color" Value="{StaticResource Naranja}" />
+                                    <Setter TargetName="Texto" Property="Label.TextColor" Value="{StaticResource Naranja}" />
+                                    <Setter TargetName="Texto" Property="Label.FontAttributes" Value="Bold" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+
+                <Grid ColumnDefinitions="12,50,*">
+                    <BoxView x:Name="Acento"
+                             Grid.Column="0"
+                             WidthRequest="4"
+                             CornerRadius="2"
+                             Margin="4,12"
+                             HorizontalOptions="Start"
+                             Color="Transparent" />
+                    <Image Grid.Column="1"
+                           Source="{Binding FlyoutIcon}"
+                           HeightRequest="24"
+                           WidthRequest="24"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                    <Label x:Name="Texto"
+                           Grid.Column="2"
+                           Text="{Binding Title}"
+                           FontSize="16"
+                           TextColor="#374151"
+                           VerticalOptions="Center" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <!-- Apariencia de las acciones sueltas (Cerrar sesión): misma fila, en color vino y separada de las pantallas -->
+    <Shell.MenuItemTemplate>
+        <DataTemplate>
+            <Border Margin="12,14,12,3"
+                    HeightRequest="52"
+                    Padding="0"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    BackgroundColor="Transparent">
+                <Grid ColumnDefinitions="12,50,*">
+                    <Image Grid.Column="1"
+                           Source="{Binding Icon}"
+                           HeightRequest="24"
+                           WidthRequest="24"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                    <Label Grid.Column="2"
+                           Text="{Binding Text}"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Vino}"
+                           VerticalOptions="Center" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Shell.MenuItemTemplate>
+
+</Shell>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:m="clr-namespace:UraniumUI.Icons.MaterialSymbols;assembly=UraniumUI.Icons.MaterialSymbols"
+             xmlns:conv="clr-namespace:Mobile.App.Converters"
+             x:Class="Mobile.App.Views.CatalogoHilos"
+             Title="Hilos"
+             SafeAreaEdges="None"
+             Background="{StaticResource FondoPagina}"
+             Shell.NavBarIsVisible="True">
+
+    <ContentPage.Resources>
+        <conv:HexAColorConverter x:Key="HexAColor" />
+    </ContentPage.Resources>
+
+    <!-- Barra de estado del mismo color crema que la barra superior del Shell (ver AppShell.xaml) -->
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="#FFF1A8"
+                                   StatusBarStyle="DarkContent"
+                                   ApplyOn="OnPageNavigatedTo" />
+    </ContentPage.Behaviors>
+
+    <!-- Subpantalla del Catálogo: las 3 secciones de hilos. Cada tarjeta abre el detalle de su producto. -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20,20,20,24" Spacing="16">
+
+            <!-- Botón Volver (también funciona la flecha de la barra superior y el botón atrás del teléfono) -->
+            <Button Command="{Binding VolverCommand}"
+                    Text="Volver"
+                    ImageSource="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Arrow_back}, Color=#2B4238, Size=20}"
+                    ContentLayout="Left,8"
+                    HorizontalOptions="Start"
+                    HeightRequest="44"
+                    Padding="18,0"
+                    CornerRadius="22"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    TextColor="{StaticResource TextoOscuro}"
+                    BackgroundColor="White"
+                    SemanticProperties.Hint="Regresar al catálogo" />
+
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Hilos" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="Elige el tipo de hilo que necesitas." Style="{StaticResource TextoSeccion}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Tarjeta}" Padding="16"
+                    SemanticProperties.Description="Hilos de coser"
+                    SemanticProperties.Hint="Toca para ver los colores y precios">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AbrirSeccionCommand}" CommandParameter="Coser" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="84,*,Auto" ColumnSpacing="14">
+                    <Border Grid.Column="0" WidthRequest="84" HeightRequest="84" Padding="8"
+                            StrokeThickness="0" StrokeShape="RoundRectangle 20"
+                            BackgroundColor="{StaticResource SeleccionMenu}">
+                        <Image Source="hilo_coser.png" Aspect="AspectFit" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                        <Label Text="Hilos de coser" Style="{StaticResource SubtituloSeccion}" />
+                        <Label Text="Para costura a mano y a máquina" FontSize="13.5" TextColor="{StaticResource TextoSuave}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" Text="{x:Static m:MaterialOutlined.Chevron_right}"
+                           FontFamily="MaterialOutlined" FontSize="28"
+                           TextColor="{StaticResource Naranja}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Tarjeta}" Padding="16"
+                    SemanticProperties.Description="Hilos de tejer"
+                    SemanticProperties.Hint="Toca para ver los colores y precios">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AbrirSeccionCommand}" CommandParameter="Tejer" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="84,*,Auto" ColumnSpacing="14">
+                    <Border Grid.Column="0" WidthRequest="84" HeightRequest="84" Padding="8"
+                            StrokeThickness="0" StrokeShape="RoundRectangle 20"
+                            BackgroundColor="{StaticResource SeleccionMenu}">
+                        <Image Source="hilo_tejer.png" Aspect="AspectFit" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                        <Label Text="Hilos de tejer" Style="{StaticResource SubtituloSeccion}" />
+                        <Label Text="Para crochet y palillos" FontSize="13.5" TextColor="{StaticResource TextoSuave}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" Text="{x:Static m:MaterialOutlined.Chevron_right}"
+                           FontFamily="MaterialOutlined" FontSize="28"
+                           TextColor="{StaticResource Naranja}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Tarjeta}" Padding="16"
+                    SemanticProperties.Description="Hilos en cono"
+                    SemanticProperties.Hint="Toca para ver los colores y precios">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AbrirSeccionCommand}" CommandParameter="Cono" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="84,*,Auto" ColumnSpacing="14">
+                    <Border Grid.Column="0" WidthRequest="84" HeightRequest="84" Padding="8"
+                            StrokeThickness="0" StrokeShape="RoundRectangle 20"
+                            BackgroundColor="{StaticResource SeleccionMenu}">
+                        <Image Source="hilo_cono.png" Aspect="AspectFit" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                        <Label Text="Hilos en cono" Style="{StaticResource SubtituloSeccion}" />
+                        <Label Text="Para máquina de coser y overlock" FontSize="13.5" TextColor="{StaticResource TextoSuave}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" Text="{x:Static m:MaterialOutlined.Chevron_right}"
+                           FontFamily="MaterialOutlined" FontSize="28"
+                           TextColor="{StaticResource Naranja}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

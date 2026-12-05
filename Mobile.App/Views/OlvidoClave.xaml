@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             xmlns:m="clr-namespace:UraniumUI.Icons.MaterialSymbols;assembly=UraniumUI.Icons.MaterialSymbols"
+             x:Class="Mobile.App.Views.OlvidoClave"
+             SafeAreaEdges="None"
+             Shell.NavBarIsVisible="false">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FFF1A8" Offset="0.0" />
+            <GradientStop Color="#FFE2B5" Offset="0.6" />
+            <GradientStop Color="#FFD9B0" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="Transparent"
+                                   StatusBarStyle="DarkContent"
+                                   ApplyOn="OnPageNavigatedTo">
+        </toolkit:StatusBarBehavior>
+    </ContentPage.Behaviors>
+
+    <!-- El teclado lo maneja MainActivity (Platforms/Android): sube toda la interfaz sobre el teclado. -->
+    <Grid>
+        <ScrollView>
+            <Grid SafeAreaEdges="None"
+                  RowDefinitions="*"
+                  Padding="29,70,29,70">
+
+                <Border Grid.Row="0"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 40"
+                        StrokeThickness="0"
+                        Padding="29,10,29,24">
+
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,3" Radius="10" Opacity="0.11" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <!-- Logo con nombre (x:Name="ImagenLogo"): el código lo oculta mientras el teclado está abierto. -->
+                        <Image x:Name="ImagenLogo"
+                               Source="logo_arcadia.jpg"
+                               HeightRequest="220"
+                               WidthRequest="220"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               Margin="0,10,0,0" />
+
+                        <Label Text="¿Olvidaste tu contraseña?"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center"
+                               FontAttributes="Bold"
+                               FontSize="22"
+                               TextColor="Black" />
+
+                        <Label
+                               Text="Ingresa tu correo y te enviaremos un código de 6 dígitos para restablecer tu contraseña."
+                               HorizontalOptions="Start"
+                               TextColor="#168B94"
+                               FontSize="15.3" />
+
+                        <Border BackgroundColor="#F2FBF7"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="0,1.4,0,1.4">
+
+                            <material:TextField x:Name="CampoCorreo"
+                                                Title="Correo electrónico"
+                                                FontSize="16"
+                                                Icon="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Mail}, Color=#168B94}"
+                                                AllowClear="True"
+                                                CharacterSpacing="0.2"
+                                                BorderThickness="0"
+                                                TitleColor="#8EA89D"
+                                                TitleFontSize="16.5"
+                                                AccentColor="DeepSkyBlue"
+                                                VerticalOptions="Center"
+                                                Keyboard="Email"
+                                                TextColor="#2B4238" />
+
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,3" Radius="10" Opacity="0.11" />
+                            </Border.Shadow>
+                        </Border>
+
+                        <Button x:Name="BotonEnviar"
+                                HeightRequest="52"
+                                Text="Enviar código"
+                                FontAttributes="Bold"
+                                FontSize="19"
+                                CornerRadius="20"
+                                TextColor="Black"
+                                Margin="0,6,0,0"
+                                ImageSource="login.png"
+                                ContentLayout="Right,12">
+
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FBBF24" Offset="0.0" />
+                                    <GradientStop Color="#F97316" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+
+                            <Button.Shadow>
+                                <Shadow Brush="#EC4899" Opacity="0.3" Radius="12" Offset="0,6" />
+                            </Button.Shadow>
+
+                        </Button>
+
+                        <!-- Volver: reemplaza a la pestaña "Iniciar sesión" de arriba. Estilo secundario (contorno naranja)
+                             para que "Enviar código" siga siendo la acción principal. El código lo conecta con x:Name. -->
+                        <Button x:Name="BotonIrLogin"
+                                HeightRequest="52"
+                                Text="‹  Volver a iniciar sesión"
+                                FontAttributes="Bold"
+                                FontSize="17"
+                                CornerRadius="20"
+                                TextColor="#F97316"
+                                BackgroundColor="White"
+                                BorderColor="#F97316"
+                                BorderWidth="1.5"
+                                Margin="0,2,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

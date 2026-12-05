@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:m="clr-namespace:UraniumUI.Icons.MaterialSymbols;assembly=UraniumUI.Icons.MaterialSymbols"
+             x:Class="Mobile.App.Views.Inicio"
+             Title="Inicio"
+             SafeAreaEdges="None"
+             Background="{StaticResource FondoPagina}"
+             Shell.NavBarIsVisible="True">
+
+    <!-- Barra de estado del mismo color crema que la barra superior del Shell (ver AppShell.xaml) -->
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="#FFF1A8"
+                                   StatusBarStyle="DarkContent"
+                                   ApplyOn="OnPageNavigatedTo" />
+    </ContentPage.Behaviors>
+
+    <!-- Sección "Inicio": la barra superior y el menú lateral los dibuja el Shell (ver AppShell.xaml) -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20,20,20,24" Spacing="16">
+
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{x:Static m:MaterialOutlined.Home}" Style="{StaticResource IconoGrande}" />
+                    <Label Text="Inicio" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="Bienvenido a Adornos Arcadia. Aquí verás las novedades de la tienda." Style="{StaticResource TextoSeccion}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Accesos rápidos" Style="{StaticResource SubtituloSeccion}" Margin="4,4,0,0" />
+
+            <!-- Cada mosaico navega con el ViewModel (SeleccionarTabCommand → Shell.GoToAsync) -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+                <Border Style="{StaticResource Mosaico}" Grid.Row="0" Grid.Column="0"
+                        SemanticProperties.Description="Ir a Catálogo">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SeleccionarTabCommand}" CommandParameter="Catalogo" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{x:Static m:MaterialOutlined.Storefront}" FontFamily="MaterialOutlined"
+                               FontSize="36" TextColor="{StaticResource Naranja}" HorizontalOptions="Center" />
+                        <Label Text="Catálogo" FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource TextoOscuro}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Style="{StaticResource Mosaico}" Grid.Row="0" Grid.Column="1"
+                        SemanticProperties.Description="Ir a Carrito">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SeleccionarTabCommand}" CommandParameter="Carrito" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{x:Static m:MaterialOutlined.Shopping_cart}" FontFamily="MaterialOutlined"
+                               FontSize="36" TextColor="{StaticResource Naranja}" HorizontalOptions="Center" />
+                        <Label Text="Carrito" FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource TextoOscuro}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Style="{StaticResource Mosaico}" Grid.Row="1" Grid.Column="0"
+                        SemanticProperties.Description="Ir a Historial">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SeleccionarTabCommand}" CommandParameter="Historial" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{x:Static m:MaterialOutlined.History}" FontFamily="MaterialOutlined"
+                               FontSize="36" TextColor="{StaticResource Naranja}" HorizontalOptions="Center" />
+                        <Label Text="Historial" FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource TextoOscuro}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Style="{StaticResource Mosaico}" Grid.Row="1" Grid.Column="1"
+                        SemanticProperties.Description="Ir a Mi cuenta">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SeleccionarTabCommand}" CommandParameter="Cuenta" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{x:Static m:MaterialOutlined.Person}" FontFamily="MaterialOutlined"
+                               FontSize="36" TextColor="{StaticResource Naranja}" HorizontalOptions="Center" />
+                        <Label Text="Mi cuenta" FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource TextoOscuro}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

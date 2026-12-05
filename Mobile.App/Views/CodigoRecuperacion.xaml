@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             xmlns:m="clr-namespace:UraniumUI.Icons.MaterialSymbols;assembly=UraniumUI.Icons.MaterialSymbols"
+             x:Class="Mobile.App.Views.CodigoRecuperacion"
+             SafeAreaEdges="None"
+             Shell.NavBarIsVisible="false">
+
+    <ContentPage.Resources>
+        <!-- Cada casilla del código (mismo fondo y bordes que los campos de texto del login) -->
+        <Style x:Key="Caja" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="#F2FBF7" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+            <Setter Property="Stroke" Value="Transparent" />
+            <Setter Property="StrokeThickness" Value="2" />
+            <Setter Property="HeightRequest" Value="56" />
+        </Style>
+        <Style x:Key="Digito" TargetType="Label">
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#2B4238" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FFF1A8" Offset="0.0" />
+            <GradientStop Color="#FFE2B5" Offset="0.6" />
+            <GradientStop Color="#FFD9B0" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="Transparent"
+                                   StatusBarStyle="DarkContent"
+                                   ApplyOn="OnPageNavigatedTo">
+        </toolkit:StatusBarBehavior>
+    </ContentPage.Behaviors>
+
+    <!-- El teclado lo maneja MainActivity (Platforms/Android): sube toda la interfaz sobre el teclado. -->
+    <Grid>
+        <ScrollView>
+            <Grid SafeAreaEdges="None"
+                  RowDefinitions="Auto,*"
+                  Padding="29,70,29,70"
+                  RowSpacing="30">
+
+                <!-- Barra superior igual que la de Iniciar sesión / Registrarse:
+                     "Iniciar sesión" (blanco) lleva al login y la pestaña activa (degradado) indica en qué pantalla estás. -->
+                <Border Grid.Row="0"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 30"
+                        HeightRequest="58"
+                        StrokeThickness="0">
+
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,3" Radius="10" Opacity="0.13" />
+                    </Border.Shadow>
+
+                    <HorizontalStackLayout Spacing="4"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           Margin="6">
+
+                        <Button HeightRequest="48"
+                                WidthRequest="166"
+                                x:Name="BotonIrLogin"
+                                Text="Iniciar sesión"
+                                FontAttributes="Bold"
+                                TextColor="Black"
+                                FontSize="16"
+                                CornerRadius="30"
+                                BackgroundColor="White" />
+
+                        <Button HeightRequest="48"
+                                WidthRequest="166"
+                                Text="Recuperar clave"
+                                TextColor="Black"
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                CornerRadius="30">
+
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FBBF24" Offset="0.0" />
+                                    <GradientStop Color="#F97316" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+
+                        </Button>
+
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 40"
+                        StrokeThickness="0"
+                        Padding="29,10,29,29">
+
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,3" Radius="10" Opacity="0.11" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <!-- Logo con nombre (x:Name="ImagenLogo"): el código lo oculta mientras el teclado está abierto. -->
+                        <Image x:Name="ImagenLogo"
+                               Source="logo_arcadia.jpg"
+                               HeightRequest="220"
+                               WidthRequest="220"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               Margin="0,10,0,0" />
+
+                        <Label x:Name="TextoSubtitulo"
+                               Text=""
+                               HorizontalOptions="Start"
+                               TextColor="#168B94"
+                               FontSize="15.3" />
+
+                        <!--
+                            Truco: un solo Entry invisible (Opacity 0) encima de las 6 casillas recibe lo que se escribe,
+                            y el código pinta cada dígito en su casilla. Así funcionan solos el borrar, el pegar y el
+                            autocompletado del código, sin mover el foco entre casillas.
+                        -->
+                        <Grid x:Name="Cajas" ColumnDefinitions="*,*,*,*,*,*" ColumnSpacing="8">
+                            <Border Grid.Column="0" Style="{StaticResource Caja}"><Label Style="{StaticResource Digito}" /></Border>
+                            <Border Grid.Column="1" Style="{StaticResource Caja}"><Label Style="{StaticResource Digito}" /></Border>
+                            <Border Grid.Column="2" Style="{StaticResource Caja}"><Label Style="{StaticResource Digito}" /></Border>
+                            <Border Grid.Column="3" Style="{StaticResource Caja}"><Label Style="{StaticResource Digito}" /></Border>
+                            <Border Grid.Column="4" Style="{StaticResource Caja}"><Label Style="{StaticResource Digito}" /></Border>
+                            <Border Grid.Column="5" Style="{StaticResource Caja}"><Label Style="{StaticResource Digito}" /></Border>
+
+                            <Entry x:Name="CampoCodigo" Grid.ColumnSpan="6" HeightRequest="56"
+                                   Opacity="0" MaxLength="6" Keyboard="Numeric" />
+                        </Grid>
+
+                        <Button x:Name="BotonVerificar"
+                                HeightRequest="52"
+                                Text="Verificar código"
+                                FontAttributes="Bold"
+                                FontSize="19"
+                                CornerRadius="20"
+                                TextColor="Black"
+                                Margin="0,6,0,0"
+                                ImageSource="login.png"
+                                ContentLayout="Right,12">
+
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FBBF24" Offset="0.0" />
+                                    <GradientStop Color="#F97316" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+
+                            <Button.Shadow>
+                                <Shadow Brush="#EC4899" Opacity="0.3" Radius="12" Offset="0,6" />
+                            </Button.Shadow>
+
+                        </Button>
+
+                        <!-- Mismo azul del enlace "¿Olvidaste tu contraseña?" del login -->
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                            <Label Text="¿No lo recibiste?" TextColor="#9AA3AE" FontSize="15" VerticalOptions="Center" />
+                            <Button x:Name="BotonReenviar" Text="Reenviar código"
+                                    BackgroundColor="Transparent" TextColor="#1A73E8"
+                                    FontAttributes="Bold" FontSize="15" HeightRequest="40" Padding="0" />
+                        </HorizontalStackLayout>
+
+                        <Button x:Name="BotonAtras"
+                                Text="‹  Cambiar correo"
+                                BackgroundColor="Transparent" TextColor="#9AA3AE"
+                                FontAttributes="Bold" FontSize="15" HeightRequest="40" Padding="0" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

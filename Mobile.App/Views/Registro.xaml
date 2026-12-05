@@ -1,0 +1,311 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             xmlns:services="clr-namespace:Mobile.App.Services"
+             xmlns:m="clr-namespace:UraniumUI.Icons.MaterialSymbols;assembly=UraniumUI.Icons.MaterialSymbols"
+             x:Class="Mobile.App.Views.Registro"
+             SafeAreaEdges="None"
+             Shell.NavBarIsVisible="false">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FFF1A8" Offset="0.0" />
+            <GradientStop Color="#FFE2B5" Offset="0.6" />
+            <GradientStop Color="#FFD9B0" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="Transparent"
+                                   StatusBarStyle="DarkContent"
+                                   ApplyOn="OnPageNavigatedTo">
+        </toolkit:StatusBarBehavior>
+    </ContentPage.Behaviors>
+
+    <!-- El teclado lo maneja MainActivity (Platforms/Android): sube toda la interfaz sobre el teclado. -->
+    <Grid>
+        <ScrollView>
+            <Grid SafeAreaEdges="None"
+                  RowDefinitions="Auto,*"
+                  Padding="29,70,29,70"
+                  RowSpacing="30">
+
+                <!-- Pestañas: dos columnas iguales (*,*) que se adaptan al ancho de la pantalla, así nunca se cortan. -->
+                <Border Grid.Row="0"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 30"
+                        HeightRequest="58"
+                        StrokeThickness="0">
+
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,3" Radius="10" Opacity="0.13" />
+                    </Border.Shadow>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="4"
+                          Margin="5"
+                          VerticalOptions="Center">
+                    <Button Grid.Column="0"
+                            x:Name="BotonIrLogin"
+                            Text="Iniciar sesión"
+                            HeightRequest="48"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            CornerRadius="30"
+                            TextColor="Black"
+                            BackgroundColor="White"
+                            Padding="0" />
+                    <Button Grid.Column="1"
+                            Text="Registrarse"
+                            HeightRequest="48"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            CornerRadius="30"
+                            TextColor="Black"
+                            Padding="0">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FBBF24" Offset="0.0" />
+                                    <GradientStop Color="#F97316" Offset="1.0" />
+                                </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
+                    </Grid>
+                </Border>
+
+
+                <Border Grid.Row="1"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 40"
+                        StrokeThickness="0"
+                        Padding="29,50,29,29">
+
+                    <Grid RowDefinitions="Auto,*"
+                          RowSpacing="12">
+                
+                        <VerticalStackLayout Spacing="12"
+                                             Grid.Row="0">
+                    
+
+                            <Label Text="¡Te damos la bienvenida!"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   FontAttributes="Bold"
+                                   TextColor="Black"
+                                   FontSize="25"/>
+
+                            <Label Text="Completa tus datos para empezar"
+                                   HorizontalOptions="Start"
+                                   TextColor="#168B94"
+                                   FontSize="15.5"/>
+                    
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1"
+                                             Spacing="15"
+                                             VerticalOptions="Center"
+                                             Margin="0,0,0,16">
+
+                        <Border BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="0,3,0,3">
+
+                            <material:TextField x:Name="CampoNombre"
+                                                Title="Nombre completo"
+                                                FontSize="18"
+                                                Icon="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Person}, Color=#168B94}"
+                                                AllowClear="True"
+                                                CharacterSpacing="0.3"
+                                                BorderThickness="0"
+                                                TitleColor="#8E8EA9"
+                                                TextColor="#2B4238"
+                                                TitleFontSize="16.5"
+                                                AccentColor="DeepSkyBlue"
+                                                VerticalOptions="Center">
+
+                            </material:TextField>
+
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,3" Radius="10" Opacity="0.11" />
+                            </Border.Shadow>
+
+                        </Border>
+
+                        <Border BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="0,3,0,3">
+
+                            <material:TextField x:Name="CampoCedula"
+                                            Title="Cédula de identidad"
+                                            FontSize="18"
+                                            Icon="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Id_card}, Color=#168B94}"
+                                            AllowClear="True"
+                                            CharacterSpacing="0.3"
+                                            BorderThickness="0"
+                                            TitleColor="#8E8EA9"
+                                                TextColor="#2B4238"
+                                            TitleFontSize="16.5"
+                                            AccentColor="DeepSkyBlue"
+                                            VerticalOptions="Center"
+                                            Keyboard="Numeric">
+
+                            </material:TextField>
+
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,3" Radius="10" Opacity="0.11" />
+                            </Border.Shadow>
+
+                        </Border>
+
+                        <Border BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="0,3,0,3">
+
+                            <material:TextField x:Name="CampoCorreo"
+                                                Title="Email"
+                                                FontSize="18"
+                                                Icon="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Mail}, Color=#168B94}"
+                                                AllowClear="True"
+                                                CharacterSpacing="0.3"
+                                                BorderThickness="0"
+                                                TitleColor="#8E8EA9"
+                                                TextColor="#2B4238"
+                                                TitleFontSize="16.5"
+                                                AccentColor="DeepSkyBlue"
+                                                VerticalOptions="Center"
+                                                Keyboard="Email">
+
+                            </material:TextField>
+
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,3" Radius="10" Opacity="0.11" />
+                            </Border.Shadow>
+
+                        </Border>
+
+                        <Border BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="0,3,0,3">
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <material:TextField x:Name="CampoClave"
+                                                IsPassword="True"
+                                            MaxLength="64"
+                                            Title="Contraseña"
+                                            FontSize="18"
+                                            Icon="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Lock}, Color=#168B94}"
+                                            CharacterSpacing="0.3"
+                                            BorderThickness="0"
+                                            TitleColor="#8E8EA9"
+                                                TextColor="#2B4238"
+                                            TitleFontSize="16.5"
+                                            AccentColor="DeepSkyBlue"
+                                            VerticalOptions="Center" />
+
+                                <!-- Ojo para mostrar/ocultar la contraseña (ver Services/AlternarContrasenaBehavior.cs) -->
+                                <ImageButton Grid.Column="1"
+                                             BackgroundColor="Transparent"
+                                             WidthRequest="44"
+                                             HeightRequest="44"
+                                             Padding="10"
+                                             Margin="0,0,6,0"
+                                             VerticalOptions="Center"
+                                             SemanticProperties.Description="Mostrar u ocultar contraseña">
+                                    <ImageButton.Behaviors>
+                                        <services:AlternarContrasenaBehavior Campo="{x:Reference CampoClave}" />
+                                    </ImageButton.Behaviors>
+                                </ImageButton>
+                            </Grid>
+
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,3" Radius="10" Opacity="0.11" />
+                            </Border.Shadow>
+
+                        </Border>
+
+                        <Border BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="0,3,0,3">
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <material:TextField x:Name="CampoConfirmar"
+                                                IsPassword="True"
+                                                MaxLength="64"
+                                                Title="Confirmar contraseña"
+                                                FontSize="18"
+                                                Icon="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Lock_reset}, Color=#168B94}"
+                                                CharacterSpacing="0.3"
+                                                BorderThickness="0"
+                                                TitleColor="#8E8EA9"
+                                                TextColor="#2B4238"
+                                                TitleFontSize="16.5"
+                                                AccentColor="DeepSkyBlue"
+                                                VerticalOptions="Center" />
+
+                                <!-- Ojo para mostrar/ocultar la contraseña (ver Services/AlternarContrasenaBehavior.cs) -->
+                                <ImageButton Grid.Column="1"
+                                             BackgroundColor="Transparent"
+                                             WidthRequest="44"
+                                             HeightRequest="44"
+                                             Padding="10"
+                                             Margin="0,0,6,0"
+                                             VerticalOptions="Center"
+                                             SemanticProperties.Description="Mostrar u ocultar contraseña">
+                                    <ImageButton.Behaviors>
+                                        <services:AlternarContrasenaBehavior Campo="{x:Reference CampoConfirmar}" />
+                                    </ImageButton.Behaviors>
+                                </ImageButton>
+                            </Grid>
+
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,3" Radius="10" Opacity="0.11" />
+                            </Border.Shadow>
+
+                        </Border>
+
+                        <Button Grid.Row="4" Grid.ColumnSpan="2"
+                                HeightRequest="60"
+                                x:Name="BotonCrearCuenta"
+                                Text="Crear cuenta"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                CornerRadius="20"
+                                TextColor="Black" 
+                                Margin="0,12,0,18">
+
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#FBBF24" Offset="0.0" />
+                                        <GradientStop Color="#F97316" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+
+                            <Button.Shadow>
+                                <Shadow Brush="Black" Offset="0,3" Radius="10" Opacity="0.11" />
+                            </Button.Shadow>
+
+                        </Button>
+
+
+                    </VerticalStackLayout>
+
+                    </Grid>
+
+
+                </Border>
+
+
+            </Grid>
+        </ScrollView>
+    </Grid>
+
+
+</ContentPage>

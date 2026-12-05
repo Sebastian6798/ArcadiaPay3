@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:m="clr-namespace:UraniumUI.Icons.MaterialSymbols;assembly=UraniumUI.Icons.MaterialSymbols"
+             xmlns:conv="clr-namespace:Mobile.App.Converters"
+             x:Class="Mobile.App.Views.DetalleHilo"
+             Title="Detalle"
+             SafeAreaEdges="None"
+             Background="{StaticResource FondoPagina}"
+             Shell.NavBarIsVisible="True">
+
+    <ContentPage.Resources>
+        <conv:HexAColorConverter x:Key="HexAColor" />
+    </ContentPage.Resources>
+
+    <!-- Barra de estado del mismo color crema que la barra superior del Shell (ver AppShell.xaml) -->
+    <ContentPage.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="#FFF1A8"
+                                   StatusBarStyle="DarkContent"
+                                   ApplyOn="OnPageNavigatedTo" />
+    </ContentPage.Behaviors>
+
+    <!-- Detalle de un hilo: foto, precio, colores, unidades disponibles y "Añadir al carrito" -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20,20,20,24" Spacing="16">
+
+            <!-- Botón Volver (también funciona la flecha de la barra superior y el botón atrás del teléfono) -->
+            <Button Command="{Binding VolverCommand}"
+                    Text="Volver"
+                    ImageSource="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Arrow_back}, Color=#2B4238, Size=20}"
+                    ContentLayout="Left,8"
+                    HorizontalOptions="Start"
+                    HeightRequest="44"
+                    Padding="18,0"
+                    CornerRadius="22"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    TextColor="{StaticResource TextoOscuro}"
+                    BackgroundColor="White"
+                    SemanticProperties.Hint="Regresar a las secciones de hilos" />
+
+            <!-- Foto, nombre y precio. La foto es una ilustración de prueba: se cambia por la real en Resources/Images. -->
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="10">
+                    <Border HeightRequest="220" Padding="12" StrokeThickness="0" StrokeShape="RoundRectangle 22"
+                            BackgroundColor="{StaticResource SeleccionMenu}">
+                        <Image Source="{Binding Imagen}" Aspect="AspectFit"
+                               SemanticProperties.Description="{Binding Nombre}" />
+                    </Border>
+                    <Label Text="{Binding Nombre}" Style="{StaticResource TituloSeccion}" />
+                    <Label Text="{Binding Descripcion}" Style="{StaticResource TextoSeccion}" />
+                    <Label Text="{Binding PrecioTexto}" FontSize="22" FontAttributes="Bold"
+                           TextColor="{StaticResource Naranja}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Colores: el círculo elegido se resalta con borde naranja -->
+            <Border Style="{StaticResource Tarjeta}" Padding="22,18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Elige el color" Style="{StaticResource SubtituloSeccion}" />
+                    <Label Text="{Binding ColorTexto}" Style="{StaticResource ItemLista}" />
+                    <FlexLayout BindableLayout.ItemsSource="{Binding Colores}"
+                                Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Border WidthRequest="52" HeightRequest="52" Margin="0,0,12,12"
+                                        StrokeShape="RoundRectangle 26"
+                                        Stroke="#D1D5DB" StrokeThickness="1.5"
+                                        BackgroundColor="{Binding Hex, Converter={StaticResource HexAColor}}"
+                                        SemanticProperties.Description="{Binding Nombre}"
+                                        SemanticProperties.Hint="Toca para elegir este color">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding EstaSeleccionado}" Value="True">
+                                            <Setter Property="Stroke" Value="#F97316" />
+                                            <Setter Property="StrokeThickness" Value="4" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SeleccionarCommand}" />
+                                    </Border.GestureRecognizers>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Unidades disponibles y cantidad a comprar (no deja pasar del stock) -->
+            <Border Style="{StaticResource Tarjeta}" Padding="22,18">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Cantidad" Style="{StaticResource SubtituloSeccion}" />
+                    <Label Text="{Binding TextoStock}" Style="{StaticResource ItemLista}" />
+
+                    <Grid ColumnDefinitions="56,*,56" ColumnSpacing="12">
+                        <Button Grid.Column="0" Text="−" Command="{Binding DisminuirCommand}"
+                                IsEnabled="{Binding PuedeDisminuir}"
+                                WidthRequest="56" HeightRequest="56" Padding="0" CornerRadius="28"
+                                FontSize="26" FontAttributes="Bold"
+                                TextColor="{StaticResource Naranja}"
+                                BackgroundColor="{StaticResource SeleccionMenu}"
+                                SemanticProperties.Description="Quitar una unidad" />
+                        <Label Grid.Column="1" Text="{Binding Cantidad}" FontSize="26" FontAttributes="Bold"
+                               TextColor="{StaticResource TextoOscuro}"
+                               HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                        <Button Grid.Column="2" Text="+" Command="{Binding AumentarCommand}"
+                                IsEnabled="{Binding PuedeAumentar}"
+                                WidthRequest="56" HeightRequest="56" Padding="0" CornerRadius="28"
+                                FontSize="26" FontAttributes="Bold"
+                                TextColor="{StaticResource Naranja}"
+                                BackgroundColor="{StaticResource SeleccionMenu}"
+                                SemanticProperties.Description="Agregar una unidad" />
+                    </Grid>
+
+                    <Label Text="{Binding TotalTexto}" FontSize="18" FontAttributes="Bold"
+                           TextColor="{StaticResource TextoOscuro}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Command="{Binding AgregarAlCarritoCommand}"
+                    IsEnabled="{Binding PuedeAgregar}"
+                    Text="Añadir al carrito"
+                    ImageSource="{FontImageSource FontFamily=MaterialOutlined, Glyph={x:Static m:MaterialOutlined.Add_shopping_cart}, Color=Black, Size=22}"
+                    ContentLayout="Left,10"
+                    HeightRequest="56"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    CornerRadius="22"
+                    TextColor="Black"
+                    Background="{StaticResource DegradadoNaranja}">
+                <Button.Shadow>
+                    <Shadow Brush="#EC4899" Opacity="0.3" Radius="12" Offset="0,6" />
+                </Button.Shadow>
+                <Button.Triggers>
+                    <Trigger TargetType="Button" Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.45" />
+                    </Trigger>
+                </Button.Triggers>
+            </Button>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
